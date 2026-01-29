@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اصنع مزيجك | قهوة مميزة</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav-bar">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-4 py-3">
+      <a class="brand" href="#">حبوبنا</a>
+      <div class="d-flex align-items-center gap-4">
+        <a class="nav-link" href="#">من نحن</a>
+        <a class="nav-link" href="#">تسجيل الدخول</a>
+        <a class="nav-link cart-link" href="#" aria-label="السلة">
+          <span class="cart-icon"></span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-wrapper">
+    <!-- Blending Station: أوعية بعرض الشاشة + ميزان + ملخص -->
+    <section class="blending-section" id="blending-station">
+      <div class="station-bg"></div>
+      <div class="blending-stage">
+      <!-- Containers: beans pour from exact bottom -->
+      <div class="containers-fullwidth">
+        <div class="containers-row" id="containersRow">
+          <div class="container-card" data-bean="brasilian">
+            <div class="container-img-wrap">
+              <img src="new/istockphoto-945932468-612x612-removebg-preview.png" alt="برازيلي سانتوس" class="container-img">
+            </div>
+            <div class="container-funnel" data-bean="brasilian" aria-hidden="true">
+              <div class="funnel-body"></div>
+              <div class="funnel-opening" id="funnel-brasilian" data-bean="brasilian"></div>
+            </div>
+            <div class="container-label">
+              <span class="bean-name">برازيلي سانتوس</span>
+              <span class="bean-desc">كريمي، شوكولاتة</span>
+            </div>
+            <div class="container-controls">
+              <button type="button" class="btn-gram btn-minus" data-bean="brasilian" aria-label="نقص"><span class="btn-icon">−</span></button>
+              <span class="gram-display"><span class="gram-value" data-bean="brasilian">0</span>غ</span>
+              <button type="button" class="btn-gram btn-plus" data-bean="brasilian" aria-label="إضافة"><span class="btn-icon">+</span></button>
+            </div>
+          </div>
+          <div class="container-card" data-bean="yemeni">
+            <div class="container-img-wrap">
+              <img src="new/istockphoto-945932468-612x612-removebg-preview.png" alt="يمني مخا" class="container-img">
+            </div>
+            <div class="container-funnel" data-bean="yemeni" aria-hidden="true">
+              <div class="funnel-body"></div>
+              <div class="funnel-opening" id="funnel-yemeni" data-bean="yemeni"></div>
+            </div>
+            <div class="container-label">
+              <span class="bean-name">يمني مخا</span>
+              <span class="bean-desc">فواكه، شبيه بالنبيذ</span>
+            </div>
+            <div class="container-controls">
+              <button type="button" class="btn-gram btn-minus" data-bean="yemeni" aria-label="نقص"><span class="btn-icon">−</span></button>
+              <span class="gram-display"><span class="gram-value" data-bean="yemeni">0</span>غ</span>
+              <button type="button" class="btn-gram btn-plus" data-bean="yemeni" aria-label="إضافة"><span class="btn-icon">+</span></button>
+            </div>
+          </div>
+          <div class="container-card" data-bean="ethiopian">
+            <div class="container-img-wrap">
+              <img src="new/istockphoto-945932468-612x612-removebg-preview.png" alt="إثيوبي يرجشافي" class="container-img">
+            </div>
+            <div class="container-funnel" data-bean="ethiopian" aria-hidden="true">
+              <div class="funnel-body"></div>
+              <div class="funnel-opening" id="funnel-ethiopian" data-bean="ethiopian"></div>
+            </div>
+            <div class="container-label">
+              <span class="bean-name">إثيوبي يرجشافي</span>
+              <span class="bean-desc">زهري، حمضيات</span>
+            </div>
+            <div class="container-controls">
+              <button type="button" class="btn-gram btn-minus" data-bean="ethiopian" aria-label="نقص"><span class="btn-icon">−</span></button>
+              <span class="gram-display"><span class="gram-value" data-bean="ethiopian">0</span>غ</span>
+              <button type="button" class="btn-gram btn-plus" data-bean="ethiopian" aria-label="إضافة"><span class="btn-icon">+</span></button>
+            </div>
+          </div>
+          <div class="container-card" data-bean="colombian">
+            <div class="container-img-wrap">
+              <img src="new/istockphoto-945932468-612x612-removebg-preview.png" alt="كولومبي سوبريمو" class="container-img">
+            </div>
+            <div class="container-funnel" data-bean="colombian" aria-hidden="true">
+              <div class="funnel-body"></div>
+              <div class="funnel-opening" id="funnel-colombian" data-bean="colombian"></div>
+            </div>
+            <div class="container-label">
+              <span class="bean-name">كولومبي سوبريمو</span>
+              <span class="bean-desc">بندق، كراميل</span>
+            </div>
+            <div class="container-controls">
+              <button type="button" class="btn-gram btn-minus" data-bean="colombian" aria-label="نقص"><span class="btn-icon">−</span></button>
+              <span class="gram-display"><span class="gram-value" data-bean="colombian">0</span>غ</span>
+              <button type="button" class="btn-gram btn-plus" data-bean="colombian" aria-label="إضافة"><span class="btn-icon">+</span></button>
+            </div>
+          </div>
+          <div class="container-card" data-bean="italian">
+            <div class="container-img-wrap">
+              <img src="new/istockphoto-945932468-612x612-removebg-preview.png" alt="إيطالي داكن" class="container-img">
+            </div>
+            <div class="container-funnel" data-bean="italian" aria-hidden="true">
+              <div class="funnel-body"></div>
+              <div class="funnel-opening" id="funnel-italian" data-bean="italian"></div>
+            </div>
+            <div class="container-label">
+              <span class="bean-name">إيطالي داكن</span>
+              <span class="bean-desc">قوي، مدخّن</span>
+            </div>
+            <div class="container-controls">
+              <button type="button" class="btn-gram btn-minus" data-bean="italian" aria-label="نقص"><span class="btn-icon">−</span></button>
+              <span class="gram-display"><span class="gram-value" data-bean="italian">0</span>غ</span>
+              <button type="button" class="btn-gram btn-plus" data-bean="italian" aria-label="إضافة"><span class="btn-icon">+</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- حبوب تنزل وتبان؛ بعد ما تنزل جو الطبق ناخفيها. ميزان = رقم فقط تحت الوعاء -->
+      <div class="channel-wrap">
+        <div class="scale-bowl-wrap">
+          <div class="bowl-wrapper">
+            <img src="images/6957260015210-removebg-preview.png" alt="" class="glass-bowl" id="bowlImg" aria-hidden="true">
+            <div class="bowl-interior" id="bowlInterior" aria-hidden="true"></div>
+            <div class="scale-display scale-under-bowl" id="scaleDisplay" dir="ltr">
+              <span class="scale-value" id="scaleValue">0</span>
+              <span class="scale-unit">غ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="beans-fall-layer" id="beansFallLayer" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ملخص مزيجك -->
+    <section class="summary-section">
+      <div class="summary-inner">
+        <h2 class="summary-title">ملخص مزيجك</h2>
+        <ul class="summary-list" id="summaryList">
+          <li class="summary-empty" id="summaryEmpty">أضف حبوباً لبناء مزيجك.</li>
+        </ul>
+        <div class="flavor-profile">
+          <h3 class="flavor-title">ملف النكهة</h3>
+          <p class="flavor-text" id="flavorText">—</p>
+        </div>
+        <div class="summary-totals">
+          <div class="total-row">
+            <span>الوزن الكلي</span>
+            <span id="summaryWeight">0غ</span>
+          </div>
+          <div class="total-row price-row">
+            <span>السعر</span>
+            <span id="summaryPrice">$0.00</span>
+          </div>
+        </div>
+        <a href="#checkout" class="btn-checkout" id="btnCheckout">متابعة للدفع</a>
+      </div>
+    </section>
+
+    <!-- Premium Beans & Roasts - Bottom Left -->
+    <section class="beans-roasts-section">
+      <div class="section-inner">
+        <h2 class="section-title">حبوبنا ومحمصاتنا المميزة</h2>
+        <div class="bean-cards" id="beanCards">
+          <div class="bean-card" data-bean="brasilian">
+            <div class="bean-card-img" style="background-image: url('images/beans.png');"></div>
+            <div class="bean-card-body">
+              <h3>برازيلي سانتوس</h3>
+              <p class="flavor-notes">كريمي، شوكولاتة</p>
+              <div class="profile-bars">
+                <div class="profile-bar"><span>مرارة</span><div class="bar"><div class="fill" style="width: 40%;"></div></div></div>
+                <div class="profile-bar"><span>حموضة</span><div class="bar"><div class="fill" style="width: 25%;"></div></div></div>
+                <div class="profile-bar"><span>قوام</span><div class="bar"><div class="fill" style="width: 75%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="bean-card" data-bean="yemeni">
+            <div class="bean-card-img" style="background-image: url('images/file_00000000728c72439ef549712ab5a020.png');"></div>
+            <div class="bean-card-body">
+              <h3>يمني مخا</h3>
+              <p class="flavor-notes">فواكه، شبيه بالنبيذ</p>
+              <div class="profile-bars">
+                <div class="profile-bar"><span>مرارة</span><div class="bar"><div class="fill" style="width: 50%;"></div></div></div>
+                <div class="profile-bar"><span>حموضة</span><div class="bar"><div class="fill" style="width: 60%;"></div></div></div>
+                <div class="profile-bar"><span>قوام</span><div class="bar"><div class="fill" style="width: 55%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="bean-card" data-bean="ethiopian">
+            <div class="bean-card-img" style="background-image: url('images/file_00000000d7647243928a0e7e61e5fa3f.png');"></div>
+            <div class="bean-card-body">
+              <h3>إثيوبي يرجشافي</h3>
+              <p class="flavor-notes">زهري، حمضيات</p>
+              <div class="profile-bars">
+                <div class="profile-bar"><span>مرارة</span><div class="bar"><div class="fill" style="width: 20%;"></div></div></div>
+                <div class="profile-bar"><span>حموضة</span><div class="bar"><div class="fill" style="width: 85%;"></div></div></div>
+                <div class="profile-bar"><span>قوام</span><div class="bar"><div class="fill" style="width: 40%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="bean-card" data-bean="colombian">
+            <div class="bean-card-img" style="background-image: url('images/beans.png');"></div>
+            <div class="bean-card-body">
+              <h3>كولومبي سوبريمو</h3>
+              <p class="flavor-notes">بندق، كراميل</p>
+              <div class="profile-bars">
+                <div class="profile-bar"><span>مرارة</span><div class="bar"><div class="fill" style="width: 35%;"></div></div></div>
+                <div class="profile-bar"><span>حموضة</span><div class="bar"><div class="fill" style="width: 50%;"></div></div></div>
+                <div class="profile-bar"><span>قوام</span><div class="bar"><div class="fill" style="width: 70%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="bean-card" data-bean="italian">
+            <div class="bean-card-img" style="background-image: url('images/file_00000000d7647243928a0e7e61e5fa3f.png');"></div>
+            <div class="bean-card-body">
+              <h3>إيطالي داكن</h3>
+              <p class="flavor-notes">قوي، مدخّن</p>
+              <div class="profile-bars">
+                <div class="profile-bar"><span>مرارة</span><div class="bar"><div class="fill" style="width: 80%;"></div></div></div>
+                <div class="profile-bar"><span>حموضة</span><div class="bar"><div class="fill" style="width: 15%;"></div></div></div>
+                <div class="profile-bar"><span>قوام</span><div class="bar"><div class="fill" style="width: 90%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تفاصيل الدفع -->
+    <section class="checkout-section" id="checkout">
+      <div class="section-inner checkout-inner">
+        <h2 class="section-title">تفاصيل الدفع</h2>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="checkout-card">
+              <h3 class="checkout-heading">مراجعة مزيجك</h3>
+              <div class="review-blend">
+                <div class="review-blend-img" id="reviewBlendImg"></div>
+                <div class="review-blend-info">
+                  <h4 id="reviewBlendName">مزيجك المخصص</h4>
+                  <p id="reviewBlendDesc">—</p>
+                </div>
+              </div>
+            </div>
+            <div class="checkout-card">
+              <h3 class="checkout-heading">خيارات الطحن</h3>
+              <div class="grind-options">
+                <button type="button" class="grind-opt active" data-grind="whole">
+                  <span class="grind-icon"></span>
+                  حبوب كاملة
+                </button>
+                <button type="button" class="grind-opt" data-grind="fine">ناعم</button>
+                <button type="button" class="grind-opt" data-grind="medium">متوسط</button>
+                <button type="button" class="grind-opt" data-grind="coarse">خشن</button>
+              </div>
+            </div>
+            <div class="checkout-card">
+              <h3 class="checkout-heading">عنوان التوصيل</h3>
+              <div class="address-form">
+                <input type="text" class="form-control" placeholder="الاسم" id="inputName">
+                <input type="text" class="form-control" placeholder="العنوان" id="inputAddress">
+                <div class="row g-2">
+                  <div class="col-6">
+                    <input type="text" class="form-control" placeholder="المدينة" id="inputCity">
+                  </div>
+                  <div class="col-6">
+                    <input type="text" class="form-control" placeholder="الرمز البريدي" id="inputZip">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="checkout-card">
+              <h3 class="checkout-heading">طريقة الدفع</h3>
+              <div class="payment-options">
+                <label class="payment-opt">
+                  <input type="radio" name="payment" value="card" checked>
+                  <span>بطاقة ائتمان</span>
+                </label>
+                <label class="payment-opt">
+                  <input type="radio" name="payment" value="paypal">
+                  <span>باي بال</span>
+                </label>
+              </div>
+              <p class="secure-payment">دفع آمن</p>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="order-summary-card">
+              <h3 class="order-summary-title">ملخص الطلب</h3>
+              <div class="order-rows">
+                <div class="order-row">
+                  <span>السعر</span>
+                  <span id="orderPrice">$0.00</span>
+                </div>
+                <div class="order-row">
+                  <span>الشحن</span>
+                  <span id="orderShipping">$3.50</span>
+                </div>
+                <div class="order-row">
+                  <span>الضريبة</span>
+                  <span id="orderTax">$0.00</span>
+                </div>
+              </div>
+              <div class="order-total">
+                <span>الإجمالي</span>
+                <span id="orderTotal">$0.00</span>
+              </div>
+              <button type="button" class="btn-place-order" id="btnPlaceOrder">تأكيد الطلب</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1358 @@
+/* ============================================
+   BUILD YOUR COFFEE BLEND — Cinematic luxury
+   خلفية قهوة فاخرة، خشب وبرونز، إضاءة دافئة، عربي، شكل تحفة
+   ============================================ */
+
+:root {
+  --bg: #0f0d0a;
+  --bg-panel: #161210;
+  --bg-card: #1c1916;
+  --bg-wood: #1a1612;
+  --gold: #c9a227;
+  --gold-light: #d4af37;
+  --gold-dim: #a67c32;
+  --brass: #b8860b;
+  --brass-dark: #8b6914;
+  --text: #f5f0e8;
+  --text-muted: #a89f92;
+  --border: rgba(201, 162, 39, 0.25);
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 32px rgba(201, 162, 39, 0.15);
+  --border-gold: rgba(201, 162, 39, 0.2);
+  --bg-dark: #12100e;
+  --btn-text: #0f0d0a;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Tajawal', 'Outfit', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* خلفية سينمائية: قهوة فاخرة، إضاءة دافئة، بوكيه، عمق */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 25%, rgba(201, 162, 39, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 88% 20%, rgba(184, 134, 11, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 50% 85%, rgba(166, 124, 82, 0.08) 0%, transparent 52%),
+    radial-gradient(ellipse 70% 55% at 50% 40%, rgba(201, 162, 39, 0.04) 0%, transparent 45%);
+  z-index: 0;
+}
+
+/* ---- Typography ---- */
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--gold-dim);
+}
+
+/* ---- Navigation ---- */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(15, 13, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-gold);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.nav-link {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.cart-icon {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  position: relative;
+  opacity: 0.8;
+}
+.cart-icon::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  right: 3px;
+  height: 6px;
+  border: 2px solid currentColor;
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+}
+.cart-icon::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+}
+
+.cart-link:hover .cart-icon { opacity: 1; }
+
+/* ---- Main Layout ---- */
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Blending Section ---- */
+.blending-section {
+  position: relative;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-gold);
+  padding-bottom: 0;
+}
+
+.station-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 55% at 50% 95%, rgba(201, 162, 39, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.blending-stage {
+  position: relative;
+}
+
+/* أوعية — عرض كامل */
+.containers-fullwidth {
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  padding: 1.5rem 0.75rem 1rem;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+/* منطقة الطبق + الميزان — حبوب تنزل مباشرة من الأوعية للوعاء (بدون ماسورة) */
+.channel-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 440px;
+  padding: 0.75rem 1rem 1.5rem;
+}
+
+.scale-bowl-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: 380px;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bowl-wrapper {
+  position: relative;
+  width: 720px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* وعاء — صورة وعاء + ميزان، كبيرة */
+.glass-bowl {
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 720px;
+  max-height: 340px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* تجويف الوعاء — الحبوب تقع فيه */
+.bowl-interior {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+  width: 68%;
+  max-width: 480px;
+  height: 42%;
+  max-height: 140px;
+  overflow: hidden;
+  clip-path: ellipse(48% 45% at 50% 55%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.landed-bean {
+  position: absolute;
+  width: 36px;
+  height: 24px;
+  background: url('../images/beans.png') center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.35));
+  transform-origin: 50% 50%;
+}
+
+/* ميزان — رقم فقط تحت الوعاء */
+.scale-display.scale-under-bowl {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  background: rgba(22, 18, 16, 0.9);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(201, 162, 39, 0.1);
+}
+
+.scale-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--gold);
+  min-width: 2.5ch;
+  text-align: right;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.scale-value.scale-pulse {
+  animation: scalePulse 0.22s var(--ease-out);
+}
+
+@keyframes scalePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.scale-unit {
+  font-size: 0.95rem;
+  color: var(--gold-dim);
+  font-weight: 600;
+}
+
+/* طبقة الحبوب الساقطة — DOM بدل Canvas */
+.beans-fall-layer {
+  position: absolute;
+  inset: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* حبوب تبان وهي نازلة وتقع في الوعاء */
+.falling-bean {
+  position: absolute;
+  width: 44px;
+  height: 30px;
+  background: url('../images/beans.png') center / contain no-repeat;
+  will-change: transform;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  transform-origin: 50% 50%;
+}
+
+.containers-row {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+}
+
+.container-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 240px;
+  padding: 1.5rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-right: none;
+  border-radius: 0;
+  transition: background var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.container-card:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.container-card:not(:last-child) {
+  border-right: 1px solid var(--border-gold);
+}
+
+.container-card:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+  border-right: 1px solid var(--border-gold);
+}
+
+.container-card:hover {
+  background: rgba(28, 25, 22, 0.95);
+  box-shadow: var(--shadow-glow), 0 8px 32px rgba(0, 0, 0, 0.25);
+  border-color: rgba(201, 162, 39, 0.35);
+}
+
+/* أوعية زجاج — crystal clear feel, soft rim */
+.container-img-wrap {
+  width: 100%;
+  max-width: 220px;
+  height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.container-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.15));
+}
+
+/* قمع معدني تحت كل وعاء — فوهة أطول، فتحة دائرية لخروج الحبوب */
+.container-funnel {
+  position: relative;
+  width: 100%;
+  max-width: 48px;
+  height: 52px;
+  margin: -0.2rem auto 0.35rem;
+  flex-shrink: 0;
+}
+
+.funnel-body {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #8b7355 0%, #6b5344 22%, #5c4a3a 50%, #4a3c30 100%);
+  border: 1px solid rgba(184, 134, 11, 0.4);
+  border-radius: 2px 2px 50% 50%;
+  clip-path: polygon(18% 0, 82% 0, 96% 100%, 4% 100%);
+  box-shadow: inset 0 2px 8px rgba(255,255,255,0.15), 0 4px 12px rgba(0,0,0,0.25);
+}
+
+.funnel-opening {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2a221a;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.6);
+  pointer-events: none;
+}
+
+.container-label {
+  text-align: center;
+  margin-bottom: 0.85rem;
+}
+
+.bean-name {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.bean-desc {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.container-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  background: rgba(201, 162, 39, 0.08);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 180px;
+  border: 1px solid var(--border-gold);
+}
+
+.btn-gram {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: rgba(201, 162, 39, 0.12);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: transform 0.2s var(--ease-out), background var(--transition), box-shadow var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-gold);
+  touch-action: manipulation;
+}
+
+.btn-gram .btn-icon {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  user-select: none;
+}
+
+.btn-gram:hover {
+  background: rgba(201, 162, 39, 0.22);
+  transform: scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-gram:active {
+  transform: scale(0.94);
+}
+
+.gram-display {
+  font-size: 0.95rem;
+  color: var(--gold);
+  font-weight: 600;
+  min-width: 3.5ch;
+  text-align: center;
+}
+
+.gram-value {
+  font-weight: 700;
+}
+
+/* ملخص المزيج */
+.summary-section {
+  background: var(--bg-panel);
+  padding: 2.5rem 2rem 3rem;
+  border-top: 1px solid var(--border-gold);
+}
+
+.summary-inner {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.summary-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.summary-list li {
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(201, 162, 39, 0.12);
+}
+
+.summary-list li:last-of-type { border-bottom: none; }
+
+.summary-empty {
+  font-style: italic;
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.flavor-profile {
+  margin-bottom: 1.25rem;
+}
+
+.flavor-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--gold-dim);
+}
+
+.flavor-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.summary-totals {
+  margin-bottom: 1.5rem;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.total-row span:last-child {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.price-row span:last-child {
+  font-size: 1.15rem;
+}
+
+.btn-checkout {
+  display: block;
+  text-align: center;
+  padding: 1rem 1.5rem;
+  background: transparent;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: transform 0.2s var(--ease-out), box-shadow var(--transition), background var(--transition), color var(--transition);
+  touch-action: manipulation;
+}
+
+.btn-checkout:hover {
+  background: rgba(201, 162, 39, 0.12);
+  color: var(--gold-light);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* ---- Premium Beans & Roasts (Bottom-Left) ---- */
+.beans-roasts-section {
+  padding: 2rem 3rem;
+  background: var(--bg-dark);
+  border-right: 1px solid var(--border-gold);
+}
+
+.section-title {
+  font-size: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+}
+
+.bean-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.bean-card {
+  flex: 1 1 180px;
+  max-width: 200px;
+  background: linear-gradient(180deg, var(--bg-wood) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-out), box-shadow var(--transition), border-color var(--transition);
+}
+
+.bean-card:hover {
+  border-color: rgba(201, 162, 39, 0.5);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-glow), 0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+.bean-card-img {
+  height: 100px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.bean-card-body {
+  padding: 1rem;
+}
+
+.bean-card-body h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.flavor-notes {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.profile-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.profile-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.profile-bar span {
+  flex: 0 0 70px;
+}
+
+.bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass-dark), var(--gold));
+  border-radius: 3px;
+  transition: width var(--transition);
+}
+
+/* ---- Checkout (Bottom-Right) ---- */
+.checkout-section {
+  padding: 2rem 3rem;
+  background: var(--bg-panel);
+  border-left: 1px solid var(--border-gold);
+}
+
+.checkout-inner .section-title {
+  margin-bottom: 1.5rem;
+}
+
+.checkout-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.checkout-card:hover {
+  border-color: rgba(201, 162, 39, 0.3);
+}
+
+.checkout-heading {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--gold-dim);
+}
+
+.review-blend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-blend-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: var(--bg-dark);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border-gold);
+}
+
+.review-blend-info h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.review-blend-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Grind options */
+.grind-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.grind-opt {
+  padding: 0.6rem 1rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  touch-action: manipulation;
+}
+
+.grind-opt:hover {
+  border-color: var(--gold-dim);
+  color: var(--text);
+}
+
+.grind-opt.active {
+  background: rgba(201, 162, 39, 0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.grind-icon {
+  width: 16px;
+  height: 16px;
+  background: url('../images/beans.png') center/contain no-repeat;
+}
+
+/* Address form */
+.address-form .form-control {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-gold);
+  color: var(--text);
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+}
+
+.address-form .form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 0.65;
+}
+
+.address-form .form-control:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.2);
+  outline: none;
+}
+
+/* Payment */
+.payment-options {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.payment-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.payment-opt input {
+  accent-color: var(--gold);
+}
+
+.secure-payment {
+  font-size: 0.8rem;
+  color: var(--gold-dim);
+  margin: 0;
+}
+
+/* Order summary */
+.order-summary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 90px;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+
+.order-summary-title {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+}
+
+.order-rows {
+  margin-bottom: 1rem;
+}
+
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  margin-bottom: 1rem;
+  border-top: 1px solid var(--border-gold);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.btn-place-order {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  border: none;
+  border-radius: var(--radius);
+  color: var(--btn-text);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(201, 162, 39, 0.25);
+  touch-action: manipulation;
+}
+
+.btn-place-order:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow), 0 6px 24px rgba(201, 162, 39, 0.3);
+}
+
+.btn-place-order:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1199px) {
+  .beans-roasts-section {
+    border-right: none;
+    border-top: 1px solid var(--border-gold);
+  }
+
+  .checkout-section {
+    border-left: none;
+    border-top: 1px solid var(--border-gold);
+  }
+
+  .containers-fullwidth {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .containers-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .container-card {
+    flex: 0 0 auto;
+    min-width: 110px;
+    max-width: 130px;
+    border: 1px solid var(--border-gold) !important;
+    border-radius: var(--radius) !important;
+  }
+
+  .container-card:first-child,
+  .container-card:last-child,
+  .container-card:not(:last-child) {
+    border: 1px solid var(--border-gold) !important;
+    border-radius: var(--radius) !important;
+  }
+
+  .container-img-wrap {
+    height: 200px;
+    max-width: 140px;
+  }
+
+  .container-funnel {
+    max-width: 44px;
+    height: 26px;
+    margin-top: -0.2rem;
+  }
+
+  .funnel-opening {
+    width: 12px;
+    height: 12px;
+  }
+
+  .channel-wrap {
+    min-height: 240px;
+  }
+
+  .bean-cards {
+    justify-content: center;
+  }
+
+  .order-summary-card {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .nav-bar a,
+  .btn-gram,
+  .grind-opt,
+  .btn-checkout,
+  .btn-place-order {
+    -webkit-tap-highlight-color: rgba(201, 162, 39, 0.25);
+  }
+
+  .nav-bar .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .nav-bar .d-flex.gap-4 {
+    gap: 1rem !important;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  .main-wrapper {
+    padding-top: 52px;
+  }
+
+  .containers-fullwidth {
+    width: 100%;
+    margin-left: 0;
+    padding: 1rem 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scroll-snap-type: x mandatory;
+  }
+
+  .containers-fullwidth::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .containers-fullwidth::-webkit-scrollbar-track {
+    background: rgba(201, 162, 39, 0.08);
+    border-radius: 3px;
+  }
+
+  .containers-fullwidth::-webkit-scrollbar-thumb {
+    background: rgba(201, 162, 39, 0.35);
+    border-radius: 3px;
+  }
+
+  .containers-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    padding: 0 0.5rem;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .container-card {
+    min-width: 110px;
+    max-width: 130px;
+    flex: 0 0 auto;
+    padding: 0.9rem 0.6rem;
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--border-gold) !important;
+    scroll-snap-align: start;
+  }
+
+  .container-card:first-child,
+  .container-card:last-child,
+  .container-card:not(:last-child) {
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--border-gold) !important;
+  }
+
+  .container-img-wrap {
+    height: 100px;
+    max-width: 85px;
+    margin-bottom: 0.4rem;
+  }
+
+  .container-label {
+    margin-bottom: 0.4rem;
+  }
+
+  .bean-name {
+    font-size: 0.78rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .bean-desc {
+    font-size: 0.68rem;
+    display: none;
+  }
+
+  .container-controls {
+    max-width: 130px;
+    padding: 0.35rem 0.3rem;
+    gap: 0.35rem;
+  }
+
+  .btn-gram {
+    width: 42px;
+    height: 42px;
+  }
+
+  .btn-gram .btn-icon {
+    font-size: 1.3rem;
+  }
+
+  .gram-display {
+    font-size: 0.82rem;
+  }
+
+  .summary-section,
+  .beans-roasts-section,
+  .checkout-section {
+    padding: 1.25rem 1rem;
+  }
+
+  .summary-inner {
+    max-width: 100%;
+  }
+
+  .summary-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .summary-list li {
+    font-size: 0.9rem;
+  }
+
+  .flavor-title {
+    font-size: 0.9rem;
+  }
+
+  .flavor-text {
+    font-size: 0.85rem;
+  }
+
+  .btn-checkout {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .channel-wrap {
+    min-height: 280px;
+    padding: 0.5rem 0.75rem 1rem;
+  }
+
+  .scale-bowl-wrap {
+    min-height: 260px;
+  }
+
+  .bowl-wrapper {
+    width: 100%;
+    max-width: 420px;
+    min-height: 200px;
+  }
+
+  .glass-bowl {
+    max-width: 100%;
+    max-height: 200px;
+  }
+
+  .scale-display.scale-under-bowl {
+    padding: 0.2rem 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .scale-value {
+    font-size: 1.25rem;
+  }
+
+  .scale-unit {
+    font-size: 0.85rem;
+  }
+
+  .section-title {
+    font-size: 1.35rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .bean-cards {
+    gap: 0.75rem;
+  }
+
+  .bean-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .bean-card-img {
+    height: 88px;
+  }
+
+  .bean-card-body {
+    padding: 0.85rem;
+  }
+
+  .bean-card-body h3 {
+    font-size: 0.95rem;
+  }
+
+  .flavor-notes {
+    font-size: 0.75rem;
+  }
+
+  .profile-bar {
+    font-size: 0.7rem;
+  }
+
+  .profile-bar span {
+    flex: 0 0 52px;
+  }
+
+  .checkout-card {
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .checkout-heading {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .review-blend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .review-blend-img {
+    width: 64px;
+    height: 64px;
+  }
+
+  .review-blend-info h4 {
+    font-size: 1rem;
+  }
+
+  .review-blend-info p {
+    font-size: 0.8rem;
+  }
+
+  .grind-options {
+    gap: 0.4rem;
+  }
+
+  .grind-opt {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
+  .address-form .form-control {
+    padding: 0.6rem 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .order-summary-card {
+    padding: 1.25rem;
+  }
+
+  .order-summary-title {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .order-row {
+    font-size: 0.9rem;
+  }
+
+  .order-total {
+    font-size: 1.1rem;
+    padding: 0.85rem 0;
+    margin-bottom: 0.85rem;
+  }
+
+  .btn-place-order {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .row.g-4 {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .containers-fullwidth {
+    padding: 0.85rem 0.5rem;
+  }
+
+  .containers-row {
+    gap: 0.4rem;
+    padding: 0;
+  }
+
+  .container-card {
+    min-width: 82px;
+    max-width: 100px;
+    padding: 0.65rem 0.4rem;
+  }
+
+  .container-img-wrap {
+    height: 100px;
+    max-width: 76px;
+  }
+
+  .bean-name {
+    font-size: 0.72rem;
+  }
+
+  .btn-gram {
+    width: 40px;
+    height: 40px;
+  }
+
+  .btn-gram .btn-icon {
+    font-size: 1.25rem;
+  }
+
+  .channel-wrap {
+    min-height: 240px;
+    padding: 0.4rem 0.5rem 0.85rem;
+  }
+
+  .bowl-wrapper {
+    max-width: 340px;
+    min-height: 160px;
+  }
+
+  .glass-bowl {
+    max-width: 100%;
+    max-height: 160px;
+  }
+
+  .scale-display.scale-under-bowl {
+    padding: 0.2rem 0.4rem;
+    margin-top: 0.2rem;
+  }
+
+  .scale-value {
+    font-size: 1.1rem;
+  }
+
+  .scale-unit {
+    font-size: 0.8rem;
+  }
+
+  .summary-section,
+  .beans-roasts-section,
+  .checkout-section {
+    padding: 1rem 0.75rem;
+  }
+
+  .summary-title {
+    font-size: 1.1rem;
+  }
+
+  .checkout-card {
+    padding: 0.85rem;
+  }
+
+  .order-summary-card {
+    padding: 1rem;
+  }
+}
